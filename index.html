@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Altuğ Beyhan</title>
+<style>
+  body {
+    background: #e4e4e4; color: #000; margin: 0;
+    font-family: "Times New Roman", Times, serif; font-size: 18px; line-height: 1.4;
+  }
+  .page {
+    max-width: 1080px; margin: 24px auto; padding: 22px 26px 18px;
+    background: #fff; border: 1px solid #a0a0a0;
+  }
+  a { color: #0000ee; }
+  a:visited { color: #0000ee; }
+  a:active { color: #ee0000; }
+  hr { margin: 18px 0; }
+  h1 { font-size: 30px; margin: 0 0 6px; }
+  h2 { font-size: 22px; margin: 0 0 4px; }
+  h3 { font-size: 19px; margin: 18px 0 6px; }
+  p  { margin: 0 0 12px; }
+  ul { margin: 4px 0 12px; padding-left: 28px; }
+  li { margin-bottom: 6px; }
+  .small { font-size: 16px; }
+  .muted { color: #555; }
+
+  /* İki sütun */
+  .cols {
+    display: grid; grid-template-columns: minmax(0, 1fr) 360px; column-gap: 28px; align-items: start;
+    grid-template-areas: "top side" "rest side";
+    grid-template-rows: auto 1fr;
+  }
+  .top  { grid-area: top; }
+  .rest { grid-area: rest; }
+  .side { grid-area: side; }
+
+  .head td { vertical-align: top; }
+  .photo { width: 137px; height: 169px; object-fit: cover; border: 1px solid #000; display: block; }
+  .fb { display: flex; align-items: center; justify-content: center; background: #ddd; color: #777; font-size: 26px; }
+
+  .nav span { white-space: nowrap; margin-right: 6px; }
+  .nav a.on { color: #000; font-weight: bold; text-decoration: none; }
+  .tab[hidden] { display: none; }
+
+  /* Sağ sütun: Kriptoyu Kır */
+  .side { background: #f3f3f3; border: 1px solid #a0a0a0; padding: 14px 16px; }
+  .side hr { margin: 14px 0; }
+  .q { margin: 0; }
+  .q b.no { font-size: 18px; }
+  .q .lvl { font-size: 14px; color: #555; }
+  .q p { margin: 4px 0 6px; font-size: 17px; }
+  pre.cipher {
+    font-family: "Courier New", Courier, monospace; font-size: 15px;
+    background: #ffffe8; border: 1px dashed #777; padding: 8px 10px; margin: 6px 0;
+    white-space: pre-wrap; word-break: break-all; letter-spacing: 1px;
+  }
+  .q .send { font-size: 15px; }
+
+  .foot { font-size: 14px; color: #555; text-align: center; }
+
+  /* ===== RENKLER ===== */
+  :root { --lacivert: #000080; --bordo: #800000; --yesil: #006600; --mor: #660066; }
+  .page { padding-top: 0; }
+  .stripe { display: flex; height: 8px; margin: 0 -26px 22px; }
+  .stripe span { flex: 1; }
+  h1 { color: var(--lacivert); }
+  .page > hr, .top hr, .rest hr { border: 0; border-top: 2px solid #ccc; }
+
+  /* Sekmeler: her biri kendi renginde */
+  .nav a[data-tab="hakkimda"] { color: var(--lacivert); }
+  .nav a[data-tab="dersler"]  { color: var(--bordo); }
+  .nav a[data-tab="yayinlar"] { color: var(--yesil); }
+  .nav a.on { color: #fff !important; padding: 1px 6px; }
+  .nav a.on[data-tab="hakkimda"] { background: var(--lacivert); }
+  .nav a.on[data-tab="dersler"]  { background: var(--bordo); }
+  .nav a.on[data-tab="yayinlar"] { background: var(--yesil); }
+
+  .nav a[data-tab="notlar"], .nav a:visited[data-tab="notlar"] { color: #8a5a00; }
+  .nav a.on[data-tab="notlar"] { background: #8a5a00; }
+  .nav a[data-tab="album"], .nav a:visited[data-tab="album"] { color: #006666; }
+  .nav a.on[data-tab="album"] { background: #006666; }
+  #album { border-left: 4px solid #006666; padding-left: 14px; }
+  .kare { margin-bottom: 24px; text-align: center; }
+  .kare p { margin: 6px 0 0; }
+  .foto { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+  .foto img { height: 210px; max-width: 100%; object-fit: contain; border: 1px solid #999; }
+  #notlar { border-left: 4px solid #8a5a00; padding-left: 14px; }
+  #notlar h3 { color: #8a5a00; }
+  .siir { font-size: 19px; line-height: 1.55; }
+  .siir span { display: block; font-size: 16px; color: #555; }
+  .side a.btn, .side a.btn:visited { display: block; background: var(--mor); color: #fff; text-align: center;
+    font-weight: bold; text-decoration: none; padding: 9px 10px; }
+  .side a.btn:hover { background: #4d004d; }
+
+  /* Bölüm başlıkları */
+  #hakkimda h3 { color: var(--lacivert); }
+  #dersler  h3 { color: var(--bordo); }
+  #yayinlar h3 { color: var(--yesil); }
+  #hakkimda { border-left: 4px solid var(--lacivert); padding-left: 14px; }
+  #dersler  { border-left: 4px solid var(--bordo);    padding-left: 14px; }
+  #yayinlar { border-left: 4px solid var(--yesil);    padding-left: 14px; }
+
+  /* Kriptoyu Kır: mor */
+  .side { background: #faf3fa; border: 2px solid var(--mor); padding: 0 16px 14px; }
+  .side h2 { background: var(--mor); color: #fff; margin: 0 -16px 10px; padding: 8px 16px; }
+  .side hr { border: 0; border-top: 1px solid #d9bfd9; }
+  .q b.no { color: var(--mor); }
+  pre.cipher { background: #fff; border-color: var(--mor); }
+  .side a, .side a:visited { color: var(--mor); }
+  .nav a:visited[data-tab="hakkimda"] { color: var(--lacivert); }
+  .nav a:visited[data-tab="dersler"]  { color: var(--bordo); }
+  .nav a:visited[data-tab="yayinlar"] { color: var(--yesil); }
+  .side .doc { border-left: 3px solid var(--mor); padding-left: 8px; font-size: 16px; }
+  .side .formula { text-align: center; font-size: 19px; margin: 6px 0 10px; }
+  pre.small-cipher { font-size: 13px; letter-spacing: 0; line-height: 1.5; word-break: normal; overflow-wrap: normal; }
+  @media (max-width: 560px) { .stripe { margin: 0 -16px 16px; } }
+
+  @media (max-width: 820px) {
+    .cols { grid-template-columns: 1fr; grid-template-areas: "top" "rest" "side"; grid-template-rows: auto; }
+    .rest { margin-bottom: 18px; }
+  }
+  @media (max-width: 560px) {
+    .page { margin: 0; border: 0; padding: 16px; }
+    .photo { width: 96px; height: 120px; }
+    h1 { font-size: 24px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+<div class="stripe"><span style="background:#000080"></span><span style="background:#800000"></span><span style="background:#006600"></span><span style="background:#660066"></span><span style="background:#8a5a00"></span><span style="background:#006666"></span></div>
+<div class="cols">
+
+<!-- ================= SOL SÜTUN: ÜST (isim, foto) ================= -->
+<div class="top">
+
+  <table class="head" cellpadding="0" cellspacing="0" border="0">
+    <tr>
+      <td style="padding-right:20px">
+        <img class="photo" src="src/beyhan.jpg" alt="Altuğ Beyhan"
+             onerror="this.outerHTML='<div class=&quot;photo fb&quot;>AB</div>'">
+      </td>
+      <td>
+        <h1>Altuğ Beyhan</h1>
+        <i>Matematikçi – Kriptografi Araştırmacısı</i><br>
+        TÜBİTAK BİLGEM – UEKAE<br>
+        <br>
+        <span class="small">
+          E-posta: <a href="mailto:kripto@altugbeyhan.com">kripto@altugbeyhan.com</a><br>
+          <a href="https://linkedin.com/in/al2byhn">LinkedIn</a> |
+          <a href="https://scholar.google.com/citations?user=JgZru3YAAAAJ">Google Scholar</a> |
+          <a href="src/cv.pdf" target="_blank" rel="noopener"><b style="white-space:nowrap">Öz Geçmiş (PDF)</b></a>
+        </span>
+      </td>
+    </tr>
+  </table>
+
+  <hr>
+</div>
+
+<!-- ================= SOL SÜTUN: SEKMELER ================= -->
+<div class="rest">
+  <p class="nav">
+    <span>[ <a href="#hakkimda" data-tab="hakkimda" class="on">Hakkımda</a> ]</span>
+    <span>[ <a href="#dersler" data-tab="dersler">Dersler &amp; Videolar</a> ]</span>
+    <span>[ <a href="#yayinlar" data-tab="yayinlar">Yayınlar &amp; Konuşmalar</a> ]</span>
+    <span>[ <a href="#notlar" data-tab="notlar">Notlar</a> ]</span>
+    <span>[ <a href="#album" data-tab="album">Fotoğraflar</a> ]</span>
+  </p>
+
+  <hr>
+
+  <div class="tab" id="hakkimda">
+    <p>
+      Matematikçiyim. TÜBİTAK BİLGEM UEKAE’de Kriptografik Algoritma ve Protokol Tasarımı Birimi’nde çalışıyorum.
+      Soyut cebir, sayılar teorisi ve kriptolojiyle ilgileniyorum.
+    </p>
+    <p>
+      Matematik lisansımı Galatasaray Üniversitesi’nde, YÖK-TEBİP Temel Bilimlerde Üstün Başarılılar Programı
+      kapsamında özel öğrenci statüsünde tamamladım. 2023’te programı birincilikle bitirdim ve mezuniyet konuşmasını yaptım.
+    </p>
+    <p>
+      Yüksek lisansımı 2026’da İstanbul Teknik Üniversitesi’nde, Bilgi Güvenliği Mühendisliği ve Kriptografi alanında
+      tamamladım.
+    </p>
+
+    <p>
+      Matematik eğitimi alanındaki çalışmalarıma lise yıllarımda, matematik olimpiyatlarına hazırlanırken kurduğum
+      <a href="https://www.youtube.com/@Altu%C4%9FBeyhan" target="_blank" rel="noopener">Bir Matematik Olimpiyatçısı</a> adlı YouTube kanalıyla
+      başladım. Ortaokuldan üniversiteye kadar farklı seviyelerde ve matematik olimpiyatlarına yönelik dersler verdim.
+      Matematiksel düşünmeyi ve ispat yöntemlerini temelden ele alan
+      <a href="https://udemy.com/course/ispat-101-arti" target="_blank" rel="noopener">İspat 101+</a> kursunun hazırlayıcısı ve eğitmeniyim.
+    </p>
+  </div>
+
+  <div class="tab" id="dersler" hidden>
+    <h3 style="margin-top:0">Dersler &amp; Videolar</h3>
+    <ul>
+      <li><a href="https://udemy.com/course/ispat-101-arti"><b>İspat 101+: 90 Günde “Ezber Bozan” Matematik Dersleri</b></a> (Udemy)<br>
+        <span class="muted">Temel matematikten olimpiyat seviyesine uzanan, mantık ve ispat yöntemleri becerileri kazandıran, 90 günlük özel ders formatında 60 saatlik kurs.</span></li>
+      <li><a href="https://www.youtube.com/watch?v=L1pU4kluzgg"><b>Matematik 101+: Matematiğin Dili ve Edebiyatı</b></a> (YouTube)<br>
+        <span class="muted">Ücretsiz çevrim içi dersler. Proje koordinatörü ve eğitmen, Kış 2021 ve Yaz 2022.</span></li>
+      <li><a href="https://www.youtube.com/playlist?list=PLd4EVyqhI3cNmIG4tZmdgPs7W_PMrq84m"><b>Matematik Olimpiyatları için Sayılar Teorisi</b></a> (YouTube)<br>
+        <span class="muted">Bir Matematik Olimpiyatçısı kanalında ücretsiz ders serisi, 2019 – 2020.</span></li>
+    </ul>
+  </div>
+
+  <div class="tab" id="yayinlar" hidden>
+    <h3 style="margin-top:0">Makaleler</h3>
+    <ul>
+      <li>Çivi Bilir, G., Altınkol, İ., &amp; <b>Beyhan, A.</b> (2021). <i>Elastic curves in the Galilean plane.</i> GİDB Dergi, (20), 43–52.</li>
+    </ul>
+    <h3>Konferans Sunumları</h3>
+    <ul>
+      <li><b>Beyhan, A.</b>, &amp; Çivi Bilir, G. (2026). <i>A hybrid protocol proposal based on hyperelliptic curve for medical image encryption.</i> 5th International Graduate Research Symposium (IGRS’26) E-Abstract Book, 592–595. ITU Press.</li>
+      <li><b>Beyhan, A.</b>, &amp; Çivi Bilir, G. (2023). <i>Afin şifreleme için bir anahtar değişimi önerisi ve Python uygulaması.</i> 35. Ulusal Matematik Sempozyumu (UMS 2023) Özet Kitapçığı, 20.</li>
+    </ul>
+    <h3>Katkılar</h3>
+    <ul>
+      <li>Çivi Bilir, G. (2023). <i>Caesar’ın Anahtarı: Geçmişten Günümüze Klasik Şifreleme Yöntemleri.</i> İTÜ Yayınevi.<br>
+        <span class="muted">Düzenleme, özgün kriptografi bulmacalarının oluşturulması ve grafik tasarımlar.</span></li>
+    </ul>
+    <h3>Davetli Konuşmalar ve Atölyeler</h3>
+    <ul>
+      <li><i>Matematiğin Gerçeği: Olimpiyatlar, İspat Kültürü ve Bireysel Matematikçilik.</i> Davetli konuşmacı, Dijital Detoks ve Üretkenlik Kampı, Çukurova Üniversitesi Matesis Kulübü, 10 Mayıs 2026.</li>
+      <li><i>Matematikte Ezberlerin Yıkılması: Matematiksel İspatın Temelleri.</i> Çevrim içi seminer, Çukurova Üniversitesi Matesis Kulübü, 13 Mart 2025.</li>
+      <li><i>Steganografi: Saklanmış Mesajların Gizemi.</i> Atölye (Zerda Fatmanur Erbaş ile), Matematik Günü İstanbul 2024, İstanbul Kültür Üniversitesi, 14 Mart 2024.</li>
+      <li><i>Zihin Açan Kombinatorik Problemleri.</i> Atölye (Berra Beray Bek ile), 4. Matematik Festivali, Türkiye Matematik Kulübü, 2 Nisan 2021.</li>
+      <li><i>Zihin Açan Kombinatorik Problemleri.</i> Atölye, 2. Matematik Festivali, Türkiye Matematik Kulübü, 25–27 Aralık 2020.</li>
+    </ul>
+  </div>
+
+  <div class="tab" id="notlar" hidden>
+<!-- MATEMATİK ÜZERİNE NOTLAR
+     İlk yazınız hazır olunca bu açıklama işaretlerini kaldırın, sonraki yazılar için p satırlarını çoğaltın.
+<h3>Matematik üzerine notlar</h3>
+<p><b>Yazının başlığı</b></p>
+<p>Yazının metni.</p>
+-->
+
+<h3 style="margin-top:0">Yararlı bağlantılar</h3>
+    <p style="margin:0"><b>Kriptoloji</b></p>
+    <ul>
+      <li><a href="https://ituyayinevi.itu.edu.tr/kitap-detay/caesar-in-anahtari-gecmisten-gunumuze-klasik-sifreleme-yontemleri" target="_blank" rel="noopener">Caesar’ın Anahtarı</a></li>
+      <li><a href="https://yayinlar.tubitak.gov.tr/yetiskin-kitapligi/1606-2067-sifre-bilim-bulmacalari.html" target="_blank" rel="noopener">Şifrebilim Bulmacaları</a></li>
+      <li><a href="https://umutuludag.com/" target="_blank" rel="noopener">Umut Uludağ</a></li>
+      <li><a href="https://bilgem.tubitak.gov.tr/etkinlikler/bil-bul/" target="_blank" rel="noopener">BİL-BUL Ödüllü Kriptoloji Yarışması</a></li>
+      <li><a href="https://bilimgenc.tubitak.gov.tr/konular/sifrebilim" target="_blank" rel="noopener">Ayın Şifrebilim Sorusu</a></li>
+      <li><a href="https://nsucrypto.nsu.ru" target="_blank" rel="noopener">NSUCRYPTO</a></li>
+    </ul>
+    <p style="margin:0"><b>Matematik</b></p>
+    <ul>
+      <li><a href="https://bilimolimpiyatlari.tubitak.gov.tr/" target="_blank" rel="noopener">TÜBİTAK Bilim Olimpiyatları</a></li>
+      <li><a href="http://mozdemir07.blogspot.com/" target="_blank" rel="noopener">Mustafa Özdemir</a></li>
+      <li><a href="https://artofproblemsolving.com/" target="_blank" rel="noopener">Art of Problem Solving</a></li>
+      <li><a href="https://oeis.org/" target="_blank" rel="noopener">OEIS</a></li>
+      <li><a href="https://math.bilkent.edu.tr/problem-of-the-month.html?lang=tr" target="_blank" rel="noopener">Ayın Matematik Sorusu</a></li>
+    </ul>
+    <p style="margin:0"><b>YouTube kanalları</b></p>
+    <ul>
+      <li><a href="https://www.youtube.com/@NesinMatematikKoyuResmi" target="_blank" rel="noopener">Nesin Matematik Köyü</a></li>
+      <li><a href="https://www.youtube.com/@mustafayagc5556" target="_blank" rel="noopener">Mustafa Yağcı</a></li>
+      <li><a href="https://www.youtube.com/@mozdemir07" target="_blank" rel="noopener">Mustafa Özdemir</a></li>
+      <li><a href="https://www.youtube.com/@lokmangokce" target="_blank" rel="noopener">LG Math</a></li>
+      <li><a href="https://www.youtube.com/@derincesi" target="_blank" rel="noopener">derincesi</a></li>
+      <li><a href="https://www.youtube.com/@canezermatematik" target="_blank" rel="noopener">Can Ezer Matematik</a></li>
+      <li><a href="https://www.youtube.com/@numberphile" target="_blank" rel="noopener">Numberphile</a></li>
+      <li><a href="https://www.youtube.com/@Computerphile" target="_blank" rel="noopener">Computerphile</a></li>
+      <li><a href="https://www.youtube.com/@3blue1brown" target="_blank" rel="noopener">3Blue1Brown</a></li>
+      <li><a href="https://www.youtube.com/@MindYourDecisions" target="_blank" rel="noopener">MindYourDecisions</a></li>
+      <li><a href="https://www.youtube.com/@blackpenredpen" target="_blank" rel="noopener">blackpenredpen</a></li>
+    </ul>
+
+    <h3>Sevdiğim şiirler</h3>
+<!-- ŞİİR METNİ: satırların sonuna <br> koyarak buraya yazın -->
+<div class="siir">
+  Kalbim, unutacağız onu,<br>
+  Bu gece, sen ve ben.<br>
+  Ben ışığı unutayım,<br>
+  Onun sıcaklığını sen.<br>
+  <br>
+  Unuttuğun vakit, söyle bana,<br>
+  Ola ki düşüncem donar.<br>
+  Acele et, oyalanırken sen,<br>
+  Hatırlayabilirim tekrar.
+  <span style="margin-top:8px">Emily Dickinson</span>
+</div>
+  </div>
+
+  <div class="tab" id="album" hidden>
+    <div class="kare">
+      <div class="foto">
+        <img src="src/album/01.jpg" alt="22. Akdeniz Üniversitesi Matematik Olimpiyatları" loading="lazy">
+        <img src="src/album/02.jpg" alt="22. Akdeniz Üniversitesi Matematik Olimpiyatları" loading="lazy">
+      </div>
+      <p>22. Akdeniz Üniversitesi Matematik Olimpiyatları<br><span class="muted">07.05.2017</span></p>
+    </div>
+    <div class="kare">
+      <div class="foto">
+        <img src="src/album/03.gif" alt="23. Akdeniz Üniversitesi Matematik Olimpiyatları" loading="lazy">
+        <img src="src/album/04.jpg" alt="23. Akdeniz Üniversitesi Matematik Olimpiyatları" loading="lazy">
+      </div>
+      <p>23. Akdeniz Üniversitesi Matematik Olimpiyatları<br><span class="muted">29.04.2018 <a href="https://www.youtube.com/watch?v=HFPTPC7WoQY" target="_blank" rel="noopener">Video</a></span></p>
+    </div>
+    <div class="kare">
+      <div class="foto">
+        <img src="src/album/05.jpg" alt="TAL Mezuniyet" loading="lazy">
+        <img src="src/album/06.jpg" alt="TAL Mezuniyet" loading="lazy">
+      </div>
+      <p>TAL Mezuniyet<br><span class="muted">07.06.2019</span></p>
+    </div>
+    <div class="kare">
+      <div class="foto">
+        <img src="src/album/07.jpg" alt="Galatasaray Üniversitesi" loading="lazy">
+        <img src="src/album/08.jpg" alt="Galatasaray Üniversitesi" loading="lazy">
+      </div>
+      <p>Galatasaray Üniversitesi<br><span class="muted">19.08.2019</span></p>
+    </div>
+    <div class="kare">
+      <div class="foto">
+        <img src="src/album/09.jpg" alt="İstanbul Üniversitesi" loading="lazy">
+      </div>
+      <p>İstanbul Üniversitesi<br><span class="muted">09.10.2019</span></p>
+    </div>
+    <div class="kare">
+      <div class="foto">
+        <img src="src/album/10.jpg" alt="Arttırılmış Mekanik Sözlü Öncesi: Viskozite" loading="lazy">
+      </div>
+      <p>Arttırılmış Mekanik Sözlü Öncesi: Viskozite<br><span class="muted">16.11.2019</span></p>
+    </div>
+    <div class="kare">
+      <div class="foto">
+        <img src="src/album/11.jpg" alt="Her yerde çalışmayı severiz! (Namıkcan ile KYK yemekhanesinde)" loading="lazy">
+      </div>
+      <p>Her yerde çalışmayı severiz! (Namıkcan ile KYK yemekhanesinde)<br><span class="muted">26.12.2019</span></p>
+    </div>
+    <div class="kare">
+      <div class="foto">
+        <img src="src/album/12.jpg" alt="İstanbul Teknik Üniversitesi" loading="lazy">
+      </div>
+      <p>İstanbul Teknik Üniversitesi<br><span class="muted">26.02.2020</span></p>
+    </div>
+    <div class="kare">
+      <div class="foto">
+        <img src="src/album/13.jpg" alt="COVID-19 Karantina Gün 77" loading="lazy">
+      </div>
+      <p>COVID-19 Karantina Gün 77<br><span class="muted">22.05.2020</span></p>
+    </div>
+  </div>
+
+</div>
+
+<!-- ================= SAĞ SÜTUN: KRİPTOYU KIR ================= -->
+<div class="side" id="kripto">
+  <h2>Kriptoyu Kır, Kırabilirsen!</h2>
+  <b>Ocak 2027 Sorusu</b><br>
+  <span class="small">Son gönderim: <b>28 Ocak 2027</b></span>
+
+  <hr>
+
+  <p>
+    Kriptoloji ve İleri Standartlaştırmalar Teşkilatı (KİST), kırılamadığını iddia ettiği yeni şifreleme
+    standardını yürürlüğe koydu. Göreviniz, şifreli mesajı kırarak <b>gizli anahtarı</b> ve <b>açık metni</b>
+    bulmak ve KİST SP 800-42 standardını yürürlükten kaldırmak.
+  </p>
+  <p><a class="btn" href="kriptoyu_kir/ocak_2027.pdf" target="_blank" rel="noopener">Sorunun tamamı (PDF)</a></p>
+
+  <hr>
+
+  <p class="small">
+    Çözümünüzü, çözüm yolunuzla birlikte ve ad-soyadınızı yazarak
+    <b><a href="mailto:kripto@altugbeyhan.com">kripto@altugbeyhan.com</a></b> adresine gönderiniz.
+  </p>
+  <p class="small" style="margin:0">
+    <a href="kriptoyu_kir/index.html"><b>Geçmiş sorular ve çözenler</b></a>
+  </p>
+</div>
+
+</div>
+
+<hr>
+<p class="foot">© 2027 Altuğ Beyhan. Her hakkı saklıdır.</p>
+
+</div>
+
+<script>
+  var links = document.querySelectorAll('[data-tab]');
+  function show(id) {
+    for (var i = 0; i < links.length; i++) {
+      var on = links[i].getAttribute('data-tab') === id;
+      links[i].className = on ? 'on' : '';
+      document.getElementById(links[i].getAttribute('data-tab')).hidden = !on;
+    }
+  }
+  for (var i = 0; i < links.length; i++) {
+    links[i].onclick = function (e) {
+      e.preventDefault();
+      show(this.getAttribute('data-tab'));
+      history.replaceState(null, '', '#' + this.getAttribute('data-tab'));
+    };
+  }
+  var h = location.hash.slice(1);
+  if (h && document.getElementById(h)) show(h);
+</script>
+</body>
+</html>
