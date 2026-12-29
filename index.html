@@ -40,7 +40,7 @@
   .photo { width: 137px; height: 169px; object-fit: cover; border: 1px solid #000; display: block; }
   .fb { display: flex; align-items: center; justify-content: center; background: #ddd; color: #777; font-size: 26px; }
 
-  .nav span { white-space: nowrap; margin-right: 6px; }
+  .nav span { white-space: nowrap; margin-right: 2px; }
   .nav a.on { color: #000; font-weight: bold; text-decoration: none; }
   .tab[hidden] { display: none; }
 
@@ -77,8 +77,10 @@
   .nav a.on[data-tab="dersler"]  { background: var(--bordo); }
   .nav a.on[data-tab="yayinlar"] { background: var(--yesil); }
 
-  .nav a[data-tab="notlar"], .nav a:visited[data-tab="notlar"] { color: #8a5a00; }
-  .nav a.on[data-tab="notlar"] { background: #8a5a00; }
+  .nav a[data-tab="baglantilar"], .nav a:visited[data-tab="baglantilar"] { color: #8a5a00; }
+  .nav a[data-tab="siirler"], .nav a:visited[data-tab="siirler"] { color: #4a5568; }
+  .nav a.on[data-tab="baglantilar"] { background: #8a5a00; }
+  .nav a.on[data-tab="siirler"] { background: #4a5568; }
   .nav a[data-tab="album"], .nav a:visited[data-tab="album"] { color: #006666; }
   .nav a.on[data-tab="album"] { background: #006666; }
   #album { border-left: 4px solid #006666; padding-left: 14px; }
@@ -86,8 +88,10 @@
   .kare p { margin: 6px 0 0; }
   .foto { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
   .foto img { height: 210px; max-width: 100%; object-fit: contain; border: 1px solid #999; }
-  #notlar { border-left: 4px solid #8a5a00; padding-left: 14px; }
-  #notlar h3 { color: #8a5a00; }
+  #baglantilar { border-left: 4px solid #8a5a00; padding-left: 14px; }
+  #siirler { border-left: 4px solid #4a5568; padding-left: 14px; }
+  #baglantilar h3 { color: #8a5a00; }
+  #siirler h3 { color: #4a5568; }
   .siir { font-size: 19px; line-height: 1.55; }
   .siir span { display: block; font-size: 16px; color: #555; }
   .side a.btn, .side a.btn:visited { display: block; background: var(--mor); color: #fff; text-align: center;
@@ -128,6 +132,10 @@
     .photo { width: 96px; height: 120px; }
     h1 { font-size: 24px; }
   }
+  .nav a.kk, .nav a.kk:visited { color: var(--mor); }
+  .nav { font-size: 17px; }
+  .nav span { margin-right: 5px; }
+  .nav a.on { padding: 1px 4px; }
 </style>
 </head>
 <body>
@@ -166,9 +174,11 @@
 <div class="rest">
   <p class="nav">
     <span>[ <a href="#hakkimda" data-tab="hakkimda" class="on">Hakkımda</a> ]</span>
-    <span>[ <a href="#dersler" data-tab="dersler">Dersler &amp; Videolar</a> ]</span>
-    <span>[ <a href="#yayinlar" data-tab="yayinlar">Yayınlar &amp; Konuşmalar</a> ]</span>
-    <span>[ <a href="#notlar" data-tab="notlar">Notlar</a> ]</span>
+    <span>[ <a href="#dersler" data-tab="dersler">Dersler</a> ]</span>
+    <span>[ <a href="#yayinlar" data-tab="yayinlar">Yayınlar</a> ]</span>
+    <span>[ <a href="kriptoyu_kir/index.html" class="kk">Kriptoyu Kır</a> ]</span>
+    <span>[ <a href="#baglantilar" data-tab="baglantilar">Bağlantılar</a> ]</span>
+    <span>[ <a href="#siirler" data-tab="siirler">Şiirler</a> ]</span>
     <span>[ <a href="#album" data-tab="album">Fotoğraflar</a> ]</span>
   </p>
 
@@ -198,7 +208,7 @@
   </div>
 
   <div class="tab" id="dersler" hidden>
-    <h3 style="margin-top:0">Dersler &amp; Videolar</h3>
+    <h3 style="margin-top:0">Dersler</h3>
     <ul>
       <li><a href="https://udemy.com/course/ispat-101-arti"><b>İspat 101+: 90 Günde “Ezber Bozan” Matematik Dersleri</b></a> (Udemy)<br>
         <span class="muted">Temel matematikten olimpiyat seviyesine uzanan, mantık ve ispat yöntemleri becerileri kazandıran, 90 günlük özel ders formatında 60 saatlik kurs.</span></li>
@@ -234,14 +244,7 @@
     </ul>
   </div>
 
-  <div class="tab" id="notlar" hidden>
-<!-- MATEMATİK ÜZERİNE NOTLAR
-     İlk yazınız hazır olunca bu açıklama işaretlerini kaldırın, sonraki yazılar için p satırlarını çoğaltın.
-<h3>Matematik üzerine notlar</h3>
-<p><b>Yazının başlığı</b></p>
-<p>Yazının metni.</p>
--->
-
+  <div class="tab" id="baglantilar" hidden>
 <h3 style="margin-top:0">Yararlı bağlantılar</h3>
     <p style="margin:0"><b>Kriptoloji</b></p>
     <ul>
@@ -274,8 +277,10 @@
       <li><a href="https://www.youtube.com/@MindYourDecisions" target="_blank" rel="noopener">MindYourDecisions</a></li>
       <li><a href="https://www.youtube.com/@blackpenredpen" target="_blank" rel="noopener">blackpenredpen</a></li>
     </ul>
+  </div>
 
-    <h3>Sevdiğim şiirler</h3>
+  <div class="tab" id="siirler" hidden>
+    <h3 style="margin-top:0">Sevdiğim şiirler</h3>
 <!-- ŞİİR METNİ: satırların sonuna <br> koyarak buraya yazın -->
 <div class="siir">
   Kalbim, unutacağız onu,<br>
