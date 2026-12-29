@@ -10,7 +10,7 @@
     font-family: "Times New Roman", Times, serif; font-size: 18px; line-height: 1.4;
   }
   .page {
-    max-width: 860px; margin: 24px auto; padding: 22px 28px 18px;
+    max-width: 860px; margin: 24px auto; padding: 0 28px 18px;
     background: #fff; border: 1px solid #a0a0a0;
   }
   a { color: #0000ee; }
@@ -29,16 +29,26 @@
   table.list td.links { white-space: nowrap; width: 1%; font-size: 16px; }
 
   .foot { font-size: 14px; color: #555; text-align: center; }
-  .page { padding-top: 0; }
   .stripe { display: flex; height: 8px; margin: 0 -28px 22px; }
   .stripe span { flex: 1; }
-  h1 { color: #660066; }
+  h1 { text-align: center; margin: 6px 0 10px; }
+  h1 img { width: 260px; max-width: 75%; height: auto; }
+  h2 { color: #660066; margin-top: 28px; }
+  .intro { text-align: center; font-style: italic; font-size: 20px; margin-bottom: 22px; }
+  .now { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap;
+    background: #faf3fa; border: 2px solid #660066; padding: 14px 18px; margin-bottom: 12px; }
+  .now .ay { font-size: 22px; }
+  .now a.btn, .now a.btn:visited { background: #660066; color: #fff; font-weight: bold; text-decoration: none;
+    text-align: center; padding: 10px 18px; }
+  .now a.btn:hover { background: #4d004d; }
+  .small a, table.list td a, .small a:visited, table.list td a:visited { color: #660066; }
   table.list th { background: #660066; color: #fff; border-color: #660066; }
   table.list td { border-color: #d9bfd9; }
   table.list tr:nth-child(even) td { background: #faf3fa; }
   @media (max-width: 560px) { .stripe { margin: 0 -16px 16px; } }
   @media (max-width: 560px) {
-    .page { margin: 0; border: 0; padding: 16px; }
+    .page { margin: 0; border: 0; padding: 0 16px 16px; }
+    .now a.btn { flex: 1 1 100%; }
     table.list { font-size: 15px; }
     table.list th, table.list td { padding: 5px 6px; }
   }
@@ -50,11 +60,23 @@
 
 <p class="small"><a href="../index.html">&laquo; Ana sayfa</a></p>
 
-<h1>Kriptoyu Kır, Kırabilirsen!</h1>
-<p class="muted">Geçmiş sorular, çözümleri ve doğru çözenler. İsimler, çözümün gelme sırasına göre listelenir.</p>
+<h1><img src="../src/kriptoyu_kir_logo.png" alt="Kriptoyu Kır, Kırabilirsen!" width="260"></h1>
+<p class="intro">Her ay yeni bir kriptoloji sorusu.</p>
 
-<hr>
+<!-- BU AYIN SORUSU: her ay adı, tarihi ve PDF bağlantısını değiştirin -->
+<div class="now">
+  <div>
+    <b class="ay">Ocak 2027 Sorusu</b><br>
+    Son gönderim: <b>28 Ocak 2027</b>
+  </div>
+  <a class="btn" href="ocak_2027.pdf" target="_blank" rel="noopener">Soruyu aç (PDF)</a>
+</div>
+<p class="small">
+  Çözümünüzü, çözüm yolunuzla birlikte ve ad-soyadınızı yazarak
+  <b><a href="mailto:kripto@altugbeyhan.com">kripto@altugbeyhan.com</a></b> adresine gönderiniz.
+</p>
 
+<h2>Sorular ve çözenler</h2>
 <table class="list">
   <tr><th>Soru</th><th>Çözüm</th><th>Çözenler</th></tr>
   <!-- Çözüm yayımlanınca hücreye şunu yazın: <a href="ocak_2027_cozum.pdf" target="_blank" rel="noopener">Çözüm</a>
@@ -75,6 +97,7 @@
     <td class="muted">–</td>
   </tr>
 </table>
+<p class="small muted" style="margin-top:8px">İsimler, çözümün gelme sırasına göre listelenir.</p>
 
 <hr>
 <p class="foot">© 2027 Altuğ Beyhan. Her hakkı saklıdır.</p>
