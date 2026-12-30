@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Altuğ Beyhan</title>
+<link rel="alternate" hreflang="tr" href="https://altugbeyhan.com/">
+<link rel="alternate" hreflang="en" href="https://altugbeyhan.com/en/">
 <style>
   body {
     background: #e4e4e4; color: #000; margin: 0;
@@ -137,11 +139,13 @@
   .nav span { margin-right: 5px; }
   .nav a.on { padding: 1px 4px; }
   .ayrac { color: #4a5568; margin: 18px 0; padding-left: 60px; }
+  .dil { text-align: right; font-size: 16px; margin: -12px 0 4px; }
 </style>
 </head>
 <body>
 <div class="page">
 <div class="stripe"><span style="background:#000080"></span><span style="background:#800000"></span><span style="background:#006600"></span><span style="background:#660066"></span><span style="background:#8a5a00"></span><span style="background:#006666"></span></div>
+<p class="dil"><b>TR</b> | <a id="dil" href="en/index.html" lang="en" hreflang="en" title="English">EN</a></p>
 <div class="cols">
 
 <!-- ================= SOL SÜTUN: ÜST (isim, foto) ================= -->
@@ -468,6 +472,7 @@
       history.replaceState(null, '', '#' + this.getAttribute('data-tab'));
     };
   }
+  document.getElementById('dil').onclick = function () { this.href = this.href.split('#')[0] + location.hash; };
   var h = location.hash.slice(1);
   if (h && document.getElementById(h)) show(h);
 </script>
